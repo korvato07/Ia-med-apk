@@ -25,7 +25,12 @@ jobs:
           gradle-version: "8.14.3"
 
       - name: Compiler l'APK
-        run: gradle :app:assembleRelease --no-daemon --stacktrace
+        run: |
+          for i in 1 2 3; do
+            gradle :app:assembleRelease --no-daemon --stacktrace && exit 0
+            echo "Tentative $i échouée, nouvel essai dans 30 s"; sleep 30
+          done
+          exit 1
 
       - name: Renommer
         run: cp app/build/outputs/apk/release/app-release.apk MedGemmaChat.apk
